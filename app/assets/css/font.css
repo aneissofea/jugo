@@ -15,3 +15,31 @@
     font-style: italic;
     font-display: swap;
 }
+
+/* ── Jùgo brand fonts (self-hosted, latin subset incl. ù) ── */
+
+/* Display: headlines, prices, stickers. One weight only (400 = black). */
+@font-face {
+    font-family: 'Archivo Black';
+    src: url('/fonts/Archivo_Black/ArchivoBlack-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Body + labels: variable 400–800 */
+@font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat/Montserrat-latin.woff2') format('woff2');
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat/Montserrat-Italic-latin.woff2') format('woff2');
+    font-weight: 400 800;
+    font-style: italic;
+    font-display: swap;
+}

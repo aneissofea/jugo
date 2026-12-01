@@ -1,6 +1,6 @@
 {
-  "name": "Nuxt 4 Boilerplate",
-  "short_name": "N4B",
+  "name": "jugo",
+  "short_name": "jugo",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

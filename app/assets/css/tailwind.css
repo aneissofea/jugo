@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+
+/* primeicons ships font-display: block, which blocks icon glyph rendering for
+   up to 3s while the font loads (Lighthouse flags this under "font display").
+   Redeclaring the same family with font-display: swap — this file loads after
+   primeicons.css — shows fallback text immediately and swaps the glyphs in
+   once ready. Only woff2/woff are served; the upstream eot/ttf/svg entries are
+   for browsers this project doesn't target. */
+@font-face {
+    font-family: 'primeicons';
+    font-display: swap;
+    src: url('/fonts/primeicons/primeicons.woff2') format('woff2'),
+         url('/fonts/primeicons/primeicons.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@theme {
+    /* Breakpoints */
+    --breakpoint-xs: 428px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1440px;
+    --breakpoint-3xl: 1800px;
+
+    /* Font sizes */
+    --font-size-heading-1: clamp(2.5rem, 5vw, 4.25rem);
+    --line-height-heading-1: clamp(3rem, 6vw, 4.875rem);
+    --font-weight-heading-1: 700;
+
+    --font-size-heading-2: clamp(2.25rem, 4vw, 3.5rem);
+    --line-height-heading-2: clamp(2.75rem, 5vw, 4.125rem);
+    --font-weight-heading-2: 700;
+
+    --font-size-heading-3: clamp(2rem, 3.5vw, 3rem);
+    --line-height-heading-3: normal;
+    --font-weight-heading-3: 700;
+
+    --font-size-heading-4: clamp(1.75rem, 3vw, 2.5rem);
+    --line-height-heading-4: normal;
+    --font-weight-heading-4: 700;
+
+    --font-size-heading-5: clamp(1.5rem, 2.5vw, 2rem);
+    --line-height-heading-5: normal;
+    --font-weight-heading-5: 700;
+
+    --font-size-heading-6: clamp(1.25rem, 2vw, 1.5rem);
+    --line-height-heading-6: normal;
+    --font-weight-heading-6: 700;
+
+    --font-size-large: 1.25rem;
+    --line-height-large: 1.5;
+    --font-weight-large: 400;
+
+    --font-size-medium: 1rem;
+    --line-height-medium: 1.2;
+    --font-weight-medium: 400;
+
+    --font-size-small: 0.875rem;
+    --line-height-small: normal;
+    --font-weight-small: 400;
+
+    --font-size-button: 1rem;
+    --line-height-button: normal;
+    --font-weight-button: 400;
+
+    --font-size-caption: 0.875rem;
+    --line-height-caption: normal;
+    --font-weight-caption: 400;
+}
+
+
+@utility container {
+    margin-inline: auto; /* Centers the container */
+    padding-inline: 1rem; /* Default horizontal padding */
+    @media (width >= theme(--breakpoint-sm)) {
+    padding-inline: 2rem; /* Responsive padding for small screens and up */
+}
+
+    /* Add more responsive padding as needed for other breakpoints */
+    @media (width >= theme(--breakpoint-lg)) {
+    padding-inline: 4rem;
+}
+}
+
+@utility text-heading-1 {
+    font-size: var(--font-size-heading-1);
+    line-height: var(--line-height-heading-1);
+    font-weight: var(--font-weight-heading-1);
+}
+
+@utility text-heading-2 {
+    font-size: var(--font-size-heading-2);
+    line-height: var(--line-height-heading-2);
+    font-weight: var(--font-weight-heading-2);
+}
+
+@utility text-heading-3 {
+    font-size: var(--font-size-heading-3);
+    line-height: var(--line-height-heading-3);
+    font-weight: var(--font-weight-heading-3);
+}
+
+@utility text-heading-4 {
+    font-size: var(--font-size-heading-4);
+    line-height: var(--line-height-heading-4);
+    font-weight: var(--font-weight-heading-4);
+}
+
+@utility text-heading-5 {
+    font-size: var(--font-size-heading-5);
+    line-height: var(--line-height-heading-5);
+    font-weight: var(--font-weight-heading-5);
+}
+
+@utility text-heading-6 {
+    font-size: var(--font-size-heading-6);
+    line-height: var(--line-height-heading-6);
+    font-weight: var(--font-weight-heading-6);
+}
+
+@utility text-large {
+    font-size: var(--font-size-large);
+    line-height: var(--line-height-large);
+    font-weight: var(--font-weight-large);
+}
+
+@utility text-medium {
+    font-size: var(--font-size-medium);
+    line-height: var(--line-height-medium);
+    font-weight: var(--font-weight-medium);
+}
+
+@utility text-small {
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    font-weight: var(--font-weight-small);
+}
+
+@utility text-button {
+    font-size: var(--font-size-button);
+    line-height: var(--line-height-button);
+    font-weight: var(--font-weight-button);
+}
+
+@utility text-caption {
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-caption);
+    font-style: italic;
+}
+
+/* Base styles */
+@layer base {
+    html, body {
+        font-family: "Open Sans", sans-serif;
+    }
+
+    body {
+        font-size: var(--font-size-medium);
+        line-height: var(--line-height-medium);
+        font-weight: var(--font-weight-medium);
+    }
+
+    hr {
+        @apply my-6;
+    }
+
+    ol {
+        @apply pl-8;
+        list-style: revert;
+    }
+
+    ul {
+        @apply pl-8;
+        list-style: revert;
+    }
+
+    a:not(.p-button) {
+        @apply text-primary underline;
+    }
+}
+
+/* To update the pagination styling inside the Slider wrappers */
+[class*="custom-swiper-pagination"] .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background-color: #E5E5E5;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    margin: 0 0 !important;
+    opacity: 0.7;
+}
+
+[class*="custom-swiper-pagination"] .swiper-pagination-bullet-active {
+    background-color: #E85B1f;
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+[class*="custom-swiper-pagination"].swiper-pagination {
+    position: static;
+    width: fit-content !important;
+}
+
+/* Rich text from the CMS editor (CKEditor). Put .rich-text on every v-html
+   host. Tailwind's reset renders editor headings at body size, and they sit
+   below the page title, so they start a few steps down the heading scale. */
+@layer components {
+    .rich-text :is(h1, h2, h3, h4, h5, h6) {
+        font-weight: 700;
+        line-height: 1.3;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .rich-text > :is(h1, h2, h3, h4, h5, h6):first-child {
+        margin-top: 0;
+    }
+
+    .rich-text h1 { font-size: var(--font-size-heading-4); }
+    .rich-text h2 { font-size: var(--font-size-heading-5); }
+    .rich-text h3 { font-size: var(--font-size-heading-6); }
+    .rich-text h4 { font-size: var(--font-size-large); }
+    .rich-text :is(h5, h6) { font-size: var(--font-size-medium); }
+}

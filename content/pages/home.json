@@ -1,0 +1,63 @@
+{
+  "title": "Home",
+  "path": "/",
+  "seo_settings": {
+    "metaTitle": "Home",
+    "metaDescription": "Homepage of Nuxt Boilerplate"
+  },
+  "description": "Lorem ipsum dolor sit amet",
+  "sections": [
+    {
+      "type": "hero-slideshow",
+      "title": "",
+      "description": "",
+      "items": [
+        {
+          "title": "Slide 1",
+          "description": "Slide 1 description",
+          "image": {
+            "url": "/sample/images/banner-sample.jpg"
+          },
+          "video": {
+            "url": "/sample/videos/video-sample.mp4"
+          },
+          "buttons": [
+            {
+              "label": "Button 1",
+              "url": "/",
+              "target": "_self",
+              "style": "Primary"
+            },
+            {
+              "label": "Button 2",
+              "url": "https://www.orangesoft.com.my",
+              "target": "_blank",
+              "style": "Secondary"
+            }
+          ]
+        },
+        {
+          "title": "Slide 2",
+          "description": "Slide 2 description",
+          "image": {
+            "url": "/sample/images/banner-sample.jpg"
+          },
+          "buttons": [
+            {
+              "label": "Button 1",
+              "url": "/",
+              "target": "_self",
+              "style": "Primary"
+            },
+            {
+              "label": "Button 2",
+              "url": "https://www.orangesoft.com.my",
+              "target": "_self",
+              "style": "Secondary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

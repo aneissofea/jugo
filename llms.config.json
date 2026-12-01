@@ -1,0 +1,42 @@
+{
+  "description": "Public demo of Orangesoft's Nuxt 4 boilerplate — the starter template the agency uses to build content-driven marketing websites, with section-based pages, a news module, global search, and a content backend switchable between Nuxt Content and Strapi. Orangesoft Sdn Bhd is a web design and development agency based in Puchong, Selangor, Malaysia. All page content on this site is sample data demonstrating the template's components, not a real business site.",
+  "sections": [
+    {
+      "title": "Demo Site",
+      "links": [
+        {
+          "page": "home",
+          "description": "Demo homepage showing the template's section-based page composition, starting with the hero slideshow component. Content is placeholder sample data."
+        }
+      ]
+    },
+    {
+      "title": "Orangesoft (the agency)",
+      "links": [
+        {
+          "title": "Orangesoft",
+          "url": "https://www.orangesoft.com.my",
+          "description": "Official website of Orangesoft Sdn Bhd, the Malaysian web design and development agency behind this boilerplate. Office: Stellar Suites, Bandar Puteri, Puchong, Selangor; open Monday–Friday 09:00–18:00; phone +603-7890 3113; email sales@os.my."
+        },
+        {
+          "title": "Orangesoft on LinkedIn",
+          "url": "https://www.linkedin.com/company/orangesoft-interactive/",
+          "description": "Company profile with agency news and openings."
+        },
+        {
+          "title": "Orangesoft on Facebook",
+          "url": "https://www.facebook.com/orangesoft",
+          "description": "Agency updates and project showcases."
+        },
+        {
+          "title": "Orangesoft on Instagram",
+          "url": "https://www.instagram.com/orangesoftwebdesign/",
+          "description": "Portfolio highlights and design work."
+        }
+      ]
+    }
+  ],
+  "optional": [],
+  "includeNews": true,
+  "includeUncuratedPages": true
+}

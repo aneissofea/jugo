@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "About",
+      "url": "",
+      "items": [
+        {
+          "label": "About Us",
+          "items": [
+            {
+              "label": "Our Milestones",
+              "url": "/",
+              "target": "_self"
+            },
+            {
+              "label": "Board of Directors",
+              "url": "",
+              "target": "_self"
+            }
+          ]
+        },
+        {
+          "label": "Careers",
+          "url": "/",
+          "target": "_self"
+        },
+        {
+          "label": "External",
+          "url": "https://www.orangesoft.com.my",
+          "target": "_blank"
+        }
+      ]
+    }
+  ]
+}

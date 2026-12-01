@@ -1,0 +1,51 @@
+{
+  "name": "nuxt4-boilerplate",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "build:preview": "nuxt build",
+    "build:production": "nuxt generate",
+    "dev": "nuxt dev",
+    "dev:who": "node scripts/dev-who.mjs",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare && ([ -f .env ] || [ -n \"$CI\" ] || npm run init-project)",
+    "vercel-build": "if [ \"$NUXT_PUBLIC_SITE_MODE\" = \"production\" ]; then npm run build:production; else npm run build:preview; fi",
+    "import-tokens": "node scripts/import-design-tokens.mjs",
+    "init-project": "bash scripts/init-project.sh",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "fixtures:strapi": "node scripts/content-to-strapi-fixtures.mjs",
+    "mock:strapi": "node scripts/mock-strapi.mjs",
+    "check:boilerplate": "node scripts/check-boilerplate.mjs"
+  },
+  "dependencies": {
+    "@nuxt/content": "^3.16.2",
+    "@nuxt/image": "^2.2.1",
+    "@nuxt/scripts": "^1.3.12",
+    "@nuxtjs/sitemap": "^9.1.0",
+    "@primeuix/themes": "^2.0.3",
+    "@primevue/nuxt-module": "^4.5.5",
+    "@tailwindcss/vite": "^4.3.4",
+    "@unhead/vue": "^3.4.3",
+    "better-sqlite3": "^13.0.3",
+    "meilisearch": "^0.62.0",
+    "nuxt": "^4.6.4",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.5.5",
+    "qs": "^6.17.1",
+    "swiper": "^14.4.0",
+    "tailwindcss-primeui": "^0.6.1",
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^10.14.0",
+    "vitest": "^5.1.0"
+  }
+}

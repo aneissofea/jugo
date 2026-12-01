@@ -1,0 +1,11 @@
+User-Agent: *
+Allow: /
+
+# Host
+Host: https://nuxt4.corn.my/
+
+# Sitemaps
+Sitemap: https://nuxt4.corn.my/sitemap.xml
+
+# LLMs (curated site index for AI crawlers)
+# llms.txt: https://nuxt4.corn.my/llms.txt

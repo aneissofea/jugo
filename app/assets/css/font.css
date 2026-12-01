@@ -1,0 +1,17 @@
+/* Open Sans Variable Font - Regular */
+@font-face {
+    font-family: 'Open Sans';
+    src: url('/fonts/Open_Sans/OpenSans-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Open Sans Variable Font - Italic */
+@font-face {
+    font-family: 'Open Sans';
+    src: url('/fonts/Open_Sans/OpenSans-Italic-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}

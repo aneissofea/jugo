@@ -1,0 +1,71 @@
+{
+  "companyName": "Orangesoft Sdn Bhd",
+  "companyRegistrationNumber": "200701012044 (770049-P)",
+  "email": "sales@os.my",
+  "phone": "+603-7890 3113",
+  "fax": "",
+  "address": "<p>SS-19-10, Stellar Suites,<br>Jalan Puteri 4/7, Bandar Puteri,<br>47100 Puchong,<br>Selangor, Malaysia.</p>",
+  "latitude": "3.017778",
+  "longitude": "101.613917",
+  "social_media_links": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/orangesoft",
+      "icon": {
+        "url": ""
+      },
+      "iconClass": "pi pi-facebook"
+    },
+    {
+      "label": "Twitter",
+      "url": "https://twitter.com/orangesoft",
+      "icon": {
+        "url": ""
+      },
+      "iconClass": "pi pi-twitter"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/orangesoftwebdesign/",
+      "icon": {
+        "url": ""
+      },
+      "iconClass": "pi pi-instagram"
+    },
+    {
+      "label": "Linkedin",
+      "url": "https://www.linkedin.com/company/orangesoft-interactive/",
+      "icon": {
+        "url": ""
+      },
+      "iconClass": "pi pi-linkedin"
+    }
+  ],
+  "opening_hours": [
+    {
+      "dayOfWeek": "Monday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "dayOfWeek": "Tuesday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "dayOfWeek": "Wednesday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "dayOfWeek": "Thursday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "dayOfWeek": "Friday",
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ]
+}

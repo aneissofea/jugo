@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Board of Directors",
+      "url": "/"
+    },
+    {
+      "label": "Our Milestones",
+      "url": "/"
+    },
+    {
+      "label": "Careers",
+      "url": "/"
+    }
+  ]
+}

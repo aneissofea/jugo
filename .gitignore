@@ -1,0 +1,37 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+.vercel
+
+# Claude Code
+.claude/settings.local.json
+
+# Generated Strapi fixtures (regenerate with: npm run fixtures:strapi)
+fixtures/
+
+# Design tokens (Figma exports — keep config.json template only)
+design-tokens/*.tokens.json
+design-tokens/*.tokens\ *.json
+design-tokens/Typography/

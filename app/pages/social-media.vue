@@ -60,11 +60,11 @@
               </div>
             </div>
             <div class="flex gap-3">
-              <div v-for="h in highlights" :key="h" class="flex w-14 shrink-0 flex-col items-center gap-1">
-                <div class="flex aspect-square w-12 shrink-0 items-center justify-center rounded-full border-2 border-forest bg-sand">
-                  <BrandDrops :size="20"/>
+              <div v-for="(h, i) in HIGHLIGHTS" :key="h.key" class="flex w-14 shrink-0 flex-col items-center gap-1">
+                <div class="w-12 rounded-full ring-2 ring-forest/30 ring-offset-2 ring-offset-cream">
+                  <SocialHighlight :icon="h.icon" :tone="i % 2 ? 'sand' : 'forest'"/>
                 </div>
-                <span class="text-small">{{ h }}</span>
+                <span class="text-small">{{ h.name }}</span>
               </div>
             </div>
             <div class="grid grid-cols-3 gap-0.5">
@@ -158,18 +158,18 @@
     </BrandSection>
 
     <!-- ── 04 Templates ─────────────────────────────────────── -->
-    <BrandSection id="templates" number="04" eyebrow="Templates" title="Fifteen ready-made frames." tone="forest"
-      intro="Five each. Every template has a code, so a brief is one line: “S03 for Saturday, TAPAK.” Copy in [brackets] is yours to swap.">
+    <BrandSection id="templates" number="04" eyebrow="Templates" title="Ready-made frames." tone="forest"
+      intro="Five of each, plus S06 for event weeks and a light & photo set (S07–S10) for when the grid gets too green. Every template has a code, so a brief is one line: “S03 for Saturday, TAPAK.” Copy in [brackets] is yours to swap.">
       <div class="flex flex-col gap-16">
         <div v-for="group in templateGroups" :key="group.key" class="flex flex-col gap-6">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <h3 class="text-heading-4 uppercase">{{ group.title }}</h3>
             <span class="text-label">{{ group.size }}</span>
           </div>
-          <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
+          <div class="grid grid-cols-2 gap-4 md:grid-cols-3" :class="gridCols[TEMPLATES[group.key].length] || 'xl:grid-cols-5'">
             <figure v-for="(tpl, i) in TEMPLATES[group.key]" :key="tpl.code" class="m-0 flex flex-col gap-3">
               <div class="overflow-hidden rounded-xl ring-1 ring-cream/20">
-                <component :is="group.component" :variant="i + 1"/>
+                <component :is="group.component" :variant="tpl.variant ?? i + 1" :photo="tpl.photo" :events="group.key === 'stories' ? EVENTS : undefined"/>
               </div>
               <figcaption class="flex flex-col gap-1">
                 <span class="flex items-baseline gap-2"><span class="rounded-full bg-cream px-2 py-0.5 text-label text-forest">{{ tpl.code }}</span><span class="font-display uppercase">{{ tpl.name }}</span></span>
@@ -181,8 +181,100 @@
       </div>
     </BrandSection>
 
-    <!-- ── 05 What works now ────────────────────────────────── -->
-    <BrandSection id="rules" number="05" eyebrow="What works now" title="Less polish. More people." tone="cream"
+    <!-- ── 05 Events ────────────────────────────────────────── -->
+    <BrandSection id="events" number="05" eyebrow="Events" title="Small goes to stories. Big gets a post." tone="sand"
+      intro="Car boots and markets come and go every week, so they live in stories and the “Where” highlight. Your own or long-awaited events earn a spot on the grid.">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <article v-for="(tier, i) in EVENT_TIERS" :key="tier.tier" class="flex flex-col gap-5 rounded-3xl p-6 sm:p-8"
+                 :class="i === 0 ? 'bg-cream' : 'bg-forest text-cream'">
+          <div class="flex flex-col gap-2">
+            <span class="text-label">{{ tier.tier }} events</span>
+            <h3 class="text-heading-5 uppercase">{{ tier.where }}</h3>
+            <p class="text-medium">{{ tier.examples }}</p>
+          </div>
+          <ol class="m-0 flex list-none flex-col p-0">
+            <li v-for="(step, k) in tier.steps" :key="step" class="flex gap-4 border-t-2 border-current py-3 text-medium">
+              <span class="font-display">{{ k + 1 }}</span>{{ step }}
+            </li>
+          </ol>
+          <span class="text-small">{{ tier.clean }}</span>
+        </article>
+      </div>
+
+      <div class="mt-16 flex flex-col gap-6">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h3 class="text-heading-4 uppercase">This week · 4–6 Dec</h3>
+          <span class="text-label">Stories · 1080 × 1920</span>
+        </div>
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
+          <figure v-for="story in weekStories" :key="story.key" class="m-0 flex flex-col gap-3">
+            <div class="overflow-hidden rounded-xl ring-1 ring-forest/20">
+              <SocialStory :variant="story.v" :copy="story.copy" :tone="story.tone" :events="EVENTS"/>
+            </div>
+            <figcaption class="flex flex-col gap-1">
+              <span class="flex items-baseline gap-2"><span class="rounded-full bg-forest px-2 py-0.5 text-label text-cream">{{ story.code }}</span><span class="font-display uppercase">{{ story.title }}</span></span>
+              <span class="text-small">Post: {{ story.when }}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="mt-16 grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="flex flex-col gap-3 lg:col-span-5">
+          <span class="text-label">Story highlights</span>
+          <h3 class="text-heading-4 uppercase">Four circles. Always these.</h3>
+          <p class="text-medium">Menu, Where, Events, Crew. Every event story goes into “Where” and leaves once the event is over. Covers use the brand icon set: one colour, round strokes, no fills.</p>
+        </div>
+        <div class="grid grid-cols-4 gap-4 lg:col-span-7">
+          <div v-for="(h, i) in HIGHLIGHTS" :key="h.key" class="flex flex-col items-center gap-2">
+            <div class="w-full rounded-full ring-2 ring-forest ring-offset-4 ring-offset-sand">
+              <SocialHighlight :icon="h.icon" :tone="i % 2 ? 'cream' : 'forest'"/>
+            </div>
+            <span class="text-small font-semibold">{{ h.name }}</span>
+            <span class="flex gap-2 text-small">
+              <a :href="`/media/highlights/png/${h.key}-cover-${i % 2 ? 'cream' : 'forest'}.png`" download>PNG</a>
+              <a :href="`/media/highlights/${h.key}-icon.svg`" download>SVG</a>
+            </span>
+          </div>
+        </div>
+      </div>
+      <p class="mt-6 text-small">All covers (forest, cream, sand, pulp) and bare icons: <code>public/media/highlights/</code>. Upload the PNGs; Instagram doesn’t take SVG.</p>
+    </BrandSection>
+
+    <!-- ── 06 Shoot list ────────────────────────────────────── -->
+    <BrandSection id="shoot" number="06" eyebrow="Shoot list" title="Copy the light, not the photo." tone="cream"
+      intro="Reference photos for our own shoots. Each one shows a look to recreate with our cups, stall and people, then swap into the template it’s marked for.">
+      <ul class="m-0 mb-14 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-5">
+        <li v-for="(rule, i) in SHOOT_RULES" :key="rule" class="flex flex-col gap-2 rounded-3xl bg-sand p-5">
+          <span class="text-label">Rule 0{{ i + 1 }}</span>
+          <span class="text-medium">{{ rule }}</span>
+        </li>
+      </ul>
+      <div class="flex flex-col gap-16">
+        <div v-for="group in SHOOT_LIST" :key="group.key" class="flex flex-col gap-6">
+          <div class="flex flex-col gap-1 border-t-2 border-forest pt-4 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 class="text-heading-4 uppercase">{{ group.title }}</h3>
+            <span class="text-medium sm:w-2/5 sm:text-right">{{ group.why }}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+            <figure v-for="shot in group.shots" :key="shot.file" class="m-0 flex flex-col gap-3">
+              <div class="relative aspect-4/5 overflow-hidden rounded-2xl bg-sand">
+                <img :src="`/media/moodboard/${shot.file}`" :alt="shot.name" class="h-full w-full object-cover" loading="lazy">
+                <span class="absolute left-3 top-3 rounded-full bg-cream px-2 py-0.5 text-label">{{ shot.use }}</span>
+              </div>
+              <figcaption class="flex flex-col gap-1">
+                <span class="font-display uppercase">{{ shot.name }}</span>
+                <span class="text-small">{{ shot.how }}</span>
+                <a :href="shot.page" target="_blank" rel="noopener" class="text-small opacity-70">Photo: {{ shot.by }} / Unsplash</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </BrandSection>
+
+    <!-- ── 07 What works now ────────────────────────────────── -->
+    <BrandSection id="rules" number="07" eyebrow="What works now" title="Less polish. More people." tone="cream"
       intro="What gets a small food brand found on Instagram right now, and how Jùgo plays it.">
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div v-for="(r, i) in RULES" :key="r.t" class="flex flex-col gap-3 rounded-3xl p-6"
@@ -209,7 +301,7 @@
 <script setup>
 import {SocialPost, SocialStory, SocialPoster} from '#components';
 import {COLORS} from '~/utils/brand.js';
-import {CHANNELS, CYCLE, PINNED, WEEK, THREADS_EXAMPLES, CAPTION, TEMPLATES} from '~/utils/social.js';
+import {CHANNELS, CYCLE, PINNED, WEEK, THREADS_EXAMPLES, CAPTION, TEMPLATES, EVENT_TIERS, EVENTS, HIGHLIGHTS, SHOOT_LIST, SHOOT_RULES} from '~/utils/social.js';
 
 definePageMeta({layout: false});
 
@@ -223,10 +315,22 @@ const toc = [
   {id: 'feed', label: 'Feed'},
   {id: 'rhythm', label: 'Rhythm'},
   {id: 'templates', label: 'Templates'},
+  {id: 'events', label: 'Events'},
+  {id: 'shoot', label: 'Shoot list'},
   {id: 'rules', label: 'What works'},
 ];
 
-const highlights = ['Menu', 'Where', 'Events', 'Crew'];
+// This week's event stories, built from EVENTS: one weekly round-up, then a
+// countdown (day before) and a find-us (on the day) per event.
+const weekStories = [
+  {key: 'week', v: 6, code: 'S06', title: 'This week', when: 'Wed 2 Dec, then pin to “Where”', copy: {}},
+  ...EVENTS.flatMap((ev) => [
+    {key: `${ev.key}-cd`, v: 3, code: 'S03', title: `${ev.short} · countdown`, when: ev.countdownOn,
+      copy: {label: `${ev.short} · ${ev.day} ${ev.date}`, headline: ev.countdown, sub: `${ev.place} · ${ev.time}`}},
+    {key: `${ev.key}-day`, v: 1, code: 'S01', title: `${ev.short} · on the day`, when: ev.todayOn, tone: ev.tone,
+      copy: {label: `${ev.day} ${ev.date}`, headline: ev.today, sub: `${ev.name} · ${ev.time}`}},
+  ]),
+];
 
 // The profile after one full cycle: pinned row, then newest (9) first.
 const profileGrid = [
@@ -244,9 +348,12 @@ const profileGrid = [
   {key: 'c1', n: 1, kind: 'post', v: 1},
 ];
 
+const gridCols = {4: 'xl:grid-cols-4', 5: 'xl:grid-cols-5', 6: 'xl:grid-cols-6'};
+
 const templateGroups = [
   {key: 'posts', title: 'Feed posts', size: '4:5 · 1080 × 1350', component: SocialPost},
   {key: 'stories', title: 'Stories', size: '9:16 · 1080 × 1920', component: SocialStory},
+  {key: 'storiesLight', title: 'Stories · light & photo', size: '9:16 · photos are references, swap in your own', component: SocialStory},
   {key: 'posters', title: 'Event posters', size: '2:3 · A-stand 60 × 90 cm', component: SocialPoster},
 ];
 

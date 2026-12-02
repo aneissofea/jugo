@@ -97,6 +97,14 @@ export const TEMPLATES = {
     {code: 'S03', name: 'Countdown', use: 'Before an event. Add the countdown sticker.'},
     {code: 'S04', name: 'Spotted', use: 'Repost a customer’s photo. Tag them.'},
     {code: 'S05', name: 'Drink spotlight', use: 'One drink, full screen, with a link sticker.'},
+    {code: 'S06', name: 'This week', use: 'Every stop this week. Pin to the “Where” highlight.'},
+  ],
+  // Light & photo set: cream, sand, pulp and melon lead; green only as an accent.
+  storiesLight: [
+    {code: 'S07', variant: 7, name: 'Editorial', use: 'Full-bleed photo, one giant line. The magazine-cover story.', photo: '/media/moodboard/oranges-stripe-shadow.jpg'},
+    {code: 'S08', variant: 8, name: 'Sand U-frame', use: 'A product or process photo inside the U. Explains one thing.', photo: '/media/moodboard/oranges-on-branch.jpg'},
+    {code: 'S09', variant: 9, name: 'Pulp polaroid', use: 'Today’s real photo, pinned on orange. Fast to make on the day.', photo: '/media/moodboard/cups-cheers.jpg'},
+    {code: 'S10', variant: 10, name: 'Next fruit', use: 'Teaser for a new flavour. Melon is for watermelon only.', photo: '/media/moodboard/watermelon-sky.jpg'},
   ],
   posters: [
     {code: 'E01', name: 'Popping up', use: 'Event and pop-up announcement. Post it too.'},
@@ -106,3 +114,75 @@ export const TEMPLATES = {
     {code: 'E05', name: 'Event packages', use: 'Weddings, parties, office days.'},
   ],
 };
+
+/**
+ * Event tiers: how loud an event gets on Instagram.
+ * Small = stories only, saved to the "Where" highlight. Big = feed poster too.
+ */
+export const EVENT_TIERS = [
+  {
+    tier: 'Small',
+    examples: 'Car boot sales, flea markets, bazaars, regular spots.',
+    where: 'Stories only, saved to the “Where” highlight.',
+    steps: ['This-week story (S06) early in the week', 'Countdown (S03) the day before', 'Find us (S01) on the day, then repost customers (S04)'],
+    clean: 'Remove from the highlight once the event is over.',
+  },
+  {
+    tier: 'Big',
+    examples: 'Morning Club, a morning rave, launches, collabs, your own events.',
+    where: 'Feed poster (E01 / E02) + stories, pinned until it’s over.',
+    steps: ['Feed poster a week before, pin it', 'Countdown (S03) the last 3 days', 'Find us (S01) on the day, photo dump (P03) after'],
+    clean: 'Unpin after; the dump post stays.',
+  },
+];
+
+/**
+ * This week's events. Add a line per event; the /social-media page builds
+ * the stories from these. `tone`: 'night' (green) or 'day' (cream).
+ */
+export const EVENTS = [
+  {key: 'cbs-cyberjaya', tier: 'Small', name: 'CBS Cyberjaya', short: 'CBS Cyberjaya', place: 'Cyberjaya', day: 'Fri', date: '4 Dec', time: '6:30pm till late', tone: 'night', countdown: 'Tomorrow.', today: 'Tonight.', countdownOn: 'Thu 3 Dec', todayOn: 'Fri 4 Dec, 6pm'},
+  {key: 'car-boot-ukmsc', tier: 'Small', name: 'Car Boot Fiesta UKMSC', short: 'Car Boot Fiesta', place: 'Parking Umbi, HCTM', day: 'Sat & Sun', date: '5–6 Dec', time: '8am–1pm', tone: 'day', countdown: 'Tomorrow.', today: 'Today.', countdownOn: 'Fri 4 Dec, morning', todayOn: 'Sat 5 & Sun 6 Dec, 8am'},
+];
+
+export const HIGHLIGHTS = [
+  {key: 'menu', name: 'Menu', icon: 'cup'},
+  {key: 'where', name: 'Where', icon: 'pin'},
+  {key: 'events', name: 'Events', icon: 'drops'},
+  {key: 'crew', name: 'Crew', icon: 'orange'},
+];
+
+/**
+ * Shoot list: reference photos (Unsplash, free licence) in public/media/moodboard.
+ * They show the look to copy, not photos to post as ours. Reshoot each one with
+ * our own cups, stall and people, then swap the file into the template.
+ */
+export const SHOOT_LIST = [
+  {key: 'still', title: 'Still life in hard sun', why: 'Hard light and long shadows make a plain orange look like a poster.', shots: [
+    {file: 'oranges-stripe-shadow.jpg', name: 'Shadow play', how: 'Oranges or a cup on striped fabric, low sun from the side, 8–10am or after 4pm. Shadows across the frame.', use: 'S07, P01', by: 'Nakul', handle: 'nakul_in', page: 'https://unsplash.com/photos/sa7NtJMLFKM'},
+    {file: 'half-orange-colour-block.jpg', name: 'Colour block', how: 'Half an orange on an orange card, one lamp. Same trick on sand, green or melon paper.', use: 'S07, P02', by: 'Giorgio Trovato', handle: 'giorgiotrovato', page: 'https://unsplash.com/photos/YQVpD52cKpo'},
+    {file: 'bottles-on-green.jpg', name: 'Product on green', how: 'Our cup or bottle in front of a hedge or green wall. Eye level, fill the frame.', use: 'P01, S05', by: 'ghassen dami', handle: 'gus66', page: 'https://unsplash.com/photos/AOBkFsiw8JI'},
+    {file: 'pour-pitcher.jpg', name: 'The pour', how: 'Juice into a cup against a dark background. Burst mode, shoot 30, keep 1. Also the opening shot of a reel.', use: 'S05, Reels', by: 'Michael Navarro', handle: 'mitchnavar', page: 'https://unsplash.com/photos/2bqWnhje4Nk'},
+  ]},
+  {key: 'source', title: 'Where it comes from', why: 'The fruit tells the “fresh” story without saying it.', shots: [
+    {file: 'oranges-on-branch.jpg', name: 'On the branch', how: 'Oranges with leaves still on: ask the supplier for a few with stems. Shoot up against the sky.', use: 'S08', by: 'Mary Borozdina', handle: 'mbacloud', page: 'https://unsplash.com/photos/maIK8u_GdrU'},
+    {file: 'lone-orange-dusk.jpg', name: 'One orange, moody', how: 'A single fruit, dark background, light on one side. For quiet posts and Threads.', use: 'S07, P02', by: 'Emanuel Haas', handle: 'dermanuskript', page: 'https://unsplash.com/photos/U6fcs9aAe1k'},
+    {file: 'market-crates.jpg', name: 'Crates at the stall', how: 'Top-down on our crates of oranges before opening. Messy is fine.', use: 'P03, S01', by: 'Annie Spratt', handle: 'anniespratt', page: 'https://unsplash.com/photos/lkU2PYstHM4'},
+    {file: 'market-umbrella.jpg', name: 'The stall, wide', how: 'Step back across the road: canopy, crates, queue. One every event.', use: 'P03, S06', by: 'S O C I A L . C U T', handle: 'socialcut', page: 'https://unsplash.com/photos/3KvD6JFZWAU'},
+  ]},
+  {key: 'people', title: 'People holding cups', why: 'Faces and hands are what gets shared. Ask, then tag them.', shots: [
+    {file: 'cups-cheers.jpg', name: 'Two cups, cheers', how: 'Two customers knock cups, background blurred. Phone portrait mode, cup in focus.', use: 'S09, S04', by: 'Artem Beliaikin', handle: 'belart84', page: 'https://unsplash.com/@belart84'},
+    {file: 'cap-sip-flash.jpg', name: 'Flash sip', how: 'At night markets: phone flash on, close, mid-sip. Wear the Jùgo cap.', use: 'S04, P03', by: 'Leonardo Iribe', handle: 'leonardodbi', page: 'https://unsplash.com/photos/NvK7o6Ql498'},
+    {file: 'picnic-cheers.jpg', name: 'From above', how: 'Group on the grass after Morning Club, shot from standing height, cups meeting in the middle.', use: 'P03, E02', by: 'S O C I A L . C U T', handle: 'socialcut', page: 'https://unsplash.com/photos/64So_utC26w'},
+    {file: 'beach-run.jpg', name: 'Morning Club run', how: 'Shoot from the side and low as the group runs past. 7am light. Then the juice at the end.', use: 'E02, P05', by: 'Unsplash', handle: 'unsplash', page: 'https://unsplash.com/photos/c59hEeerAaI'},
+    {file: 'watermelon-sky.jpg', name: 'Fruit to the sky', how: 'Hold the fruit or cup up against a clear sky. Works for every new flavour launch.', use: 'S10', by: '煜翔 肖', handle: 'edceee', page: 'https://unsplash.com/photos/G35D9jK1Bf0'},
+  ]},
+];
+
+export const SHOOT_RULES = [
+  'Natural light only. Morning or late afternoon; never the flat midday sun.',
+  'One colour behind the subject: green leaves, sand wall, orange card, blue sky.',
+  'Leave room at the top or bottom for the headline.',
+  'Shoot vertical (9:16) first. Crop down to 4:5 for the feed later.',
+  'Real hands, real cups, real stall. If it looks like stock, reshoot.',
+];

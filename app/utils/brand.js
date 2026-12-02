@@ -68,7 +68,7 @@ export const PATTERNS = [
     name: 'Warp Check',
     tag: 'The hero pattern',
     mood: 'Loud, social, ours. The checkerboard grid on Instagram, bent like the street.',
-    use: ['Event posters', 'Morning Club', 'Merch: tees, caps, totes', 'Instagram grid anchors'],
+    use: ['Event posters', 'Morning Club events', 'Pop-up banners', 'Instagram grid anchors'],
     rule: 'Full bleed, or inside one shape (U-frame, sticker, a band). Type sits on a solid plate, never straight on the checks.',
     ways: [['forest', 'cream'], ['forest', 'sage'], ['bark', 'sand']],
   },
@@ -107,6 +107,16 @@ export const PATTERNS = [
     use: ['Announcements', 'Merch backs', 'Packaging tape', 'Loading screens'],
     rule: 'Only the real wordmark (or one brand word: JOM SIP, MORNING CLUB). Solid rows, or alternate solid and outline. Over a fruit photo, it may go cream.',
     ways: [['forest', 'cream'], ['pulp', 'forest'], ['forest', 'sage']],
+  },
+  {
+    variant: 'zebra',
+    seed: 8, // opening seed shown on /branding
+    name: 'Zest Zebra',
+    tag: 'The crew pattern',
+    mood: 'A classic broken-stripe hide, like the zest on an orange peel, worn like streetwear. The pattern you wear, not the one you sell.',
+    use: ['Tees, caps, totes', 'Morning Club kit', 'Stickers and patches', 'Merch drop posts'],
+    rule: 'Merch and community only, never on product posts or menus (that is Pulp Slice). Two brand colours, no fruit accent. Never in the same piece as Warp Check.',
+    ways: [['cream', 'forest'], ['forest', 'cream'], ['sand', 'bark']],
   },
 ];
 
@@ -151,13 +161,13 @@ export const RECIPES = [
   {piece: 'Announcement', ground: 'Green', pattern: 'Word Stack or Pour', device: 'Full stop', accent: 'None', headline: '≤ 5 words.'},
   {piece: 'Menu / price list', ground: 'Cream', pattern: 'Pulp Slice (edge)', device: 'Receipt', accent: 'Orange', headline: 'THE LINEUP.'},
   {piece: 'Story (9:16)', ground: 'Alternate', pattern: 'Drop Dots', device: 'Sticker', accent: 'Optional', headline: 'One line.'},
-  {piece: 'Merch', ground: 'Cream, Green, Bark', pattern: 'Warp Check or Word Stack', device: 'Drops', accent: 'None', headline: 'JÙGO. / JOM SIP.'},
+  {piece: 'Merch', ground: 'Cream, Green, Bark', pattern: 'Zest Zebra or Word Stack', device: 'Drops', accent: 'None', headline: 'JÙGO. / JOM SIP.'},
   {piece: 'Thank-you post', ground: 'Photo', pattern: 'None', device: 'Sticker', accent: 'None', headline: 'TERIMA KASIH.'},
 ];
 
 export const CHECKLIST = [
   'Two brand colours lead. Accent only if the fruit is in the piece.',
-  'One pattern, max. One signature device, max.',
+  'One pattern, max. One signature device, max. Zebra stays on merch.',
   'Headline in Archivo Black caps, ≤ 5 words, ends in a full stop.',
   'Three type sizes at most: headline, body, label.',
   'Text sits on a solid ground, never straight on a pattern.',

@@ -9,7 +9,7 @@
   >
     <rect :width="width" :height="height" :fill="bg"/>
 
-    <path v-if="shapes.path" :d="shapes.path" :fill="fg"/>
+    <path v-if="shapes.path" :d="shapes.path" :fill="fg" fill-rule="evenodd"/>
 
     <g v-for="(s, i) in shapes.slices" :key="`s${i}`" :transform="`translate(${s.x} ${s.y}) rotate(${s.rot})`">
       <circle :r="s.r" :fill="fg"/>
@@ -56,7 +56,7 @@ import {WORDMARK} from '~/utils/brandMarks.js';
  *   <BrandPattern variant="check" fg="#2B402F" bg="#FFF9EF" :seed="7"/>
  *
  * Variants: check (Warp Check), slice (Pulp Slice), drops (Drop Dots),
- * pour (Pour Stripes), words (Word Stack). Call the exposed download()
+ * pour (Pour Stripes), words (Word Stack), zebra (Zest Zebra). Call the exposed download()
  * to save the current pattern as an SVG file.
  */
 const props = defineProps({
@@ -138,6 +138,124 @@ function pour(W, H, rand) {
       right.unshift(`${r1(edge(b, y))} ${r1(y)}`);
     }
     d += `M${left.join('L')}L${right.join('L')}Z`;
+  }
+  return {path: d};
+}
+
+/**
+ * Zest Zebra, modelled on a real hide. A wavy stripe field, sin(c), is cut
+ * at a threshold that drifts across the canvas: where it rises, stripes
+ * pinch off into points; where it falls, neighbours merge into forks.
+ * The cut line is traced with marching squares into smooth closed paths,
+ * so stripes never overlap and the file stays clean for print.
+ */
+function zebra(W, H, rand) {
+  const period = W / (12 * props.density);
+  // Near-horizontal flow, like a classic hide print; a slight random tilt.
+  const ang = -0.03 - rand() * 0.14;
+  const [ca, sa] = [Math.cos(ang), Math.sin(ang)];
+  const [p1, p2, p3, p4, p5, p6] = Array.from({length: 6}, () => rand() * TAU);
+  const L = Math.max(W, H);
+  const A = period * 1.0 * props.intensity;
+
+  const field = (x, y) => {
+    const along = x * ca + y * sa;
+    let c = -x * sa + y * ca;
+    // Domain warp: bends that differ stripe to stripe (the c/L terms), so
+    // neighbours converge and spread like a hide instead of moving in lockstep.
+    // Kept gentle enough that the field never folds over itself.
+    c += A * Math.sin((along / L) * TAU * 0.45 + p1 + (c / L) * 2);
+    c += A * 0.5 * Math.sin((along / L) * TAU * 1.2 + p2 + (c / L) * 3.5);
+    c += A * 0.22 * Math.sin((along / L) * TAU * 3.1 + p3 + (c / L) * 5);
+    // Threshold drift: above ~1 a stripe breaks off into a point, below ~-1
+    // two stripes merge into a fork.
+    // Many short breaks along each stripe give the classic broken-stripe hide.
+    const t = 0.98 * Math.sin((along / L) * TAU * 3.4 + p4 + (c / period) * 0.83)
+      * Math.sin((c / L) * TAU * 3.1 + (along / L) * 2 + p5)
+      + 0.3 * Math.sin((along / L) * TAU * 6.1 + (c / period) * 1.7 + p6)
+      // Edge wobble so stripes look hand-cut, not machine-smooth.
+      + 0.16 * Math.sin((along / L) * TAU * 13 + (c / period) * 2.3 + p1);
+    return Math.sin((TAU * c) / period) - t;
+  };
+
+  // Marching squares over a padded grid; the border is forced "outside"
+  // so every contour is a closed loop.
+  const cell = period / 9;
+  const pad = cell * 2;
+  const nx = Math.ceil((W + pad * 2) / cell);
+  const ny = Math.ceil((H + pad * 2) / cell);
+  const gx = (i) => -pad + i * cell;
+  const gy = (j) => -pad + j * cell;
+  const v = [];
+  for (let j = 0; j <= ny; j++) {
+    const row = [];
+    for (let i = 0; i <= nx; i++) {
+      row.push(i === 0 || j === 0 || i === nx || j === ny ? -1 : field(gx(i), gy(j)));
+    }
+    v.push(row);
+  }
+  const pts = new Map();
+  const point = (key, x1, y1, a1, x2, y2, a2) => {
+    if (!pts.has(key)) {
+      const k = a1 / (a1 - a2);
+      pts.set(key, [x1 + (x2 - x1) * k, y1 + (y2 - y1) * k]);
+    }
+    return key;
+  };
+  const adj = new Map();
+  const link = (a, b) => {
+    (adj.get(a) || adj.set(a, []).get(a)).push(b);
+    (adj.get(b) || adj.set(b, []).get(b)).push(a);
+  };
+  for (let j = 0; j < ny; j++) {
+    for (let i = 0; i < nx; i++) {
+      const [a, b, c, d] = [v[j][i], v[j][i + 1], v[j + 1][i + 1], v[j + 1][i]];
+      const code = (a > 0 ? 8 : 0) | (b > 0 ? 4 : 0) | (c > 0 ? 2 : 0) | (d > 0 ? 1 : 0);
+      if (code === 0 || code === 15) continue;
+      const T = () => point(`h${i},${j}`, gx(i), gy(j), a, gx(i + 1), gy(j), b);
+      const R = () => point(`v${i + 1},${j}`, gx(i + 1), gy(j), b, gx(i + 1), gy(j + 1), c);
+      const B = () => point(`h${i},${j + 1}`, gx(i), gy(j + 1), d, gx(i + 1), gy(j + 1), c);
+      const Lf = () => point(`v${i},${j}`, gx(i), gy(j), a, gx(i), gy(j + 1), d);
+      const centre = (a + b + c + d) / 4 > 0;
+      switch (code) {
+        case 1: case 14: link(Lf(), B()); break;
+        case 2: case 13: link(B(), R()); break;
+        case 3: case 12: link(Lf(), R()); break;
+        case 4: case 11: link(T(), R()); break;
+        case 6: case 9: link(T(), B()); break;
+        case 7: case 8: link(Lf(), T()); break;
+        case 5: if (centre) { link(Lf(), T()); link(B(), R()); } else { link(Lf(), B()); link(T(), R()); } break;
+        case 10: if (centre) { link(T(), R()); link(Lf(), B()); } else { link(Lf(), T()); link(B(), R()); } break;
+      }
+    }
+  }
+  // Walk each loop and draw it smoothly through edge midpoints.
+  const seen = new Set();
+  let d = '';
+  for (const start of adj.keys()) {
+    if (seen.has(start)) continue;
+    const loop = [];
+    let prev = null;
+    let cur = start;
+    while (cur && !seen.has(cur)) {
+      seen.add(cur);
+      loop.push(pts.get(cur));
+      const next = adj.get(cur).find((k) => k !== prev && !seen.has(k));
+      prev = cur;
+      cur = next;
+    }
+    if (loop.length < 3) continue;
+    // Drop specks: real hides have no confetti.
+    const xs = loop.map((q) => q[0]);
+    const ys = loop.map((q) => q[1]);
+    if (Math.max(...xs) - Math.min(...xs) < period * 0.35 && Math.max(...ys) - Math.min(...ys) < period * 0.35) continue;
+    const mid = (p, q) => `${r1((p[0] + q[0]) / 2)} ${r1((p[1] + q[1]) / 2)}`;
+    d += `M${mid(loop[0], loop[1])}`;
+    for (let k = 1; k <= loop.length; k++) {
+      const p = loop[k % loop.length];
+      d += `Q${r1(p[0])} ${r1(p[1])} ${mid(p, loop[(k + 1) % loop.length])}`;
+    }
+    d += 'Z';
   }
   return {path: d};
 }
@@ -226,7 +344,7 @@ const shapes = computed(() => {
   const rand = rng(props.seed);
   const W = props.width;
   const H = props.height;
-  const make = {check, pour, slice, drops, words}[props.variant] || check;
+  const make = {check, pour, slice, drops, words, zebra}[props.variant] || check;
   return {path: '', slices: [], dots: [], rows: [], marks: [], ...make(W, H, rand)};
 });
 

@@ -267,7 +267,7 @@
 
     <!-- ── 05 Patterns ──────────────────────────────────────── -->
     <BrandSection id="patterns" number="05" eyebrow="Patterns" title="Never flat again." tone="cream"
-      intro="Five patterns, each with one job. Pick the one the playbook names, choose a colourway, hit shuffle until it feels right, download.">
+      intro="Six patterns, each with one job. Pick the one the playbook names, choose a colourway, hit shuffle until it feels right, download.">
       <div class="flex flex-col gap-16">
         <article v-for="(p, i) in PATTERNS" :key="p.variant" class="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div class="lg:col-span-6" :class="i % 2 ? 'lg:order-2' : ''">
@@ -532,7 +532,7 @@ const toc = [
   {id: 'in-use', label: 'in use', n: '08'},
 ];
 
-const state = reactive(Object.fromEntries(PATTERNS.map((p, i) => [p.variant, {seed: i + 2, way: 0, density: 1}])));
+const state = reactive(Object.fromEntries(PATTERNS.map((p, i) => [p.variant, {seed: p.seed ?? i + 2, way: 0, density: 1}])));
 const patternRefs = {};
 const way = (p) => p.ways[state[p.variant].way];
 

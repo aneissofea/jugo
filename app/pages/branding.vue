@@ -498,6 +498,7 @@
         <div class="flex flex-col gap-4">
           <BrandLogo class="h-14 self-start text-cream"/>
           <p class="text-medium">Brand book v1 · source of truth: <code>app/utils/brand.js</code> + <code>tailwind.css</code></p>
+          <NuxtLink to="/social-media" class="self-start rounded-full bg-cream px-5 py-3 text-label text-forest no-underline">Social playbook →</NuxtLink>
         </div>
         <div class="flex flex-col gap-2 lg:w-2/5">
           <span class="text-label">Still needed</span>

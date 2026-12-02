@@ -6,7 +6,7 @@
       </pattern>
       <rect width="100%" height="10" :fill="`url(#${id}-t)`"/>
     </svg>
-    <div class="px-6 py-5 sm:px-8" :style="{backgroundColor: paper}">
+    <div :class="pad" :style="{backgroundColor: paper}">
       <slot/>
     </div>
     <svg class="block h-2.5 w-full -scale-y-100" aria-hidden="true">
@@ -24,6 +24,8 @@ import {COLORS} from '~/utils/brand.js';
  */
 const props = defineProps({
   tone: {type: String, default: 'cream'},
+  // Inner padding classes; artboards pass container-unit padding (art-p-s).
+  pad: {type: String, default: 'px-6 py-5 sm:px-8'},
 });
 
 const id = `rc-${useId()}`;

@@ -19,6 +19,7 @@ export const PRODUCTION_HIDDEN_ROUTES: string[] = [
   // Developer tooling (the /dev/typography design-token check), never published
   '/dev',
   '/branding', // internal brand book: local + staging only
+  '/social-media', // internal social playbook: local + staging only
   // '/solutions',
 ];
 
